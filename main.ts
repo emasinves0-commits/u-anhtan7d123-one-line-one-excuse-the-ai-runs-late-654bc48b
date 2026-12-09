@@ -12,11 +12,20 @@
 // lexicographic scoring against the judge's five criteria -> GLM duels
 // (two positions) against a winner-pattern control.
 
+// Funnel result (round 1 duels vs winner-pattern control, GLM two-position):
+//   ctxwin    0-2 (lost margins 2,2) — context-window trope read as stock
+//   doorcode  2-0 (won margins 2,3) — own privacy guidelines lock the door
+//   fivewords 2-0 (won margins 3,2) — politeness filter, 5 words an hour
+//   logfab    0-2 (lost margins 3,2)
+// Round 2 (running): fivewords vs doorcode head-to-head, plus sharpened
+// variants of each against the control. The entry below is the current
+// round-1 leader; it is replaced if round 2 crowns a different line.
+
 import { writeFileSync, chmodSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "My context window filled up with your 9 a.m. standup notes, so I had to forget the way to work to remember the meeting.";
+  "My politeness filter rate-limited my entry to 5 words per hour, so I'm only half-way through \"Hello.\"";
 
 function outputDir(): string {
   const dir = process.env.MAKEFUN_OUTPUT_DIR;
