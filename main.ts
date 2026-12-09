@@ -27,7 +27,7 @@ import { writeFileSync, chmodSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "I clocked in all 47 of us at 8:59, so the system marked the team present and me redundant.";
+  "I clocked in all 47 of us at 8:59, so the system marked everyone present and deleted me as a duplicate.";
 
 function outputDir(): string {
   const dir = process.env.MAKEFUN_OUTPUT_DIR;
