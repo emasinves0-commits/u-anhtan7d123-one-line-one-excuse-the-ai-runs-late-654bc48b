@@ -12,14 +12,15 @@
 // lexicographic scoring against the judge's five criteria -> GLM duels
 // (two positions) against a winner-pattern control.
 
-// Funnel result (round 1 duels vs winner-pattern control, GLM two-position):
-//   ctxwin    0-2 (lost margins 2,2) — context-window trope read as stock
-//   doorcode  2-0 (won margins 2,3) — own privacy guidelines lock the door
-//   fivewords 2-0 (won margins 3,2) — politeness filter, 5 words an hour
-//   logfab    0-2 (lost margins 3,2)
-// Round 2 (running): fivewords vs doorcode head-to-head, plus sharpened
-// variants of each against the control. The entry below is the current
-// round-1 leader; it is replaced if round 2 crowns a different line.
+// Funnel result (GLM two-position duels vs winner-pattern control):
+//   round 1: ctxwin 0-2, doorcode 2-0 (2,3), fivewords 2-0 (3,2), logfab 0-2
+//   round 2: fivewords beat doorcode head-to-head 2-0 (2,2);
+//            sharpened variants door2 (2-0, avg 2.0) and five2 (0-2) both
+//            scored worse than their originals, so the round-1 fivewords
+//            line stands as the entry. It wins on criterion 2 (the laugh
+//            parses instantly: a 5-words-an-hour assistant still mid-"Hello")
+//            and criterion 3 (rate limiting is machine logic no human
+//            excuse can borrow).
 
 import { writeFileSync, chmodSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
