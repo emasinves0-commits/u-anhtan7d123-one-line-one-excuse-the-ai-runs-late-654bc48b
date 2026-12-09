@@ -12,21 +12,22 @@
 // lexicographic scoring against the judge's five criteria -> GLM duels
 // (two positions) against a winner-pattern control.
 
-// Funnel result (GLM two-position duels vs winner-pattern control):
-//   round 1: ctxwin 0-2, doorcode 2-0 (2,3), fivewords 2-0 (3,2), logfab 0-2
-//   round 2: fivewords beat doorcode head-to-head 2-0 (2,2);
-//            sharpened variants door2 (2-0, avg 2.0) and five2 (0-2) both
-//            scored worse than their originals, so the round-1 fivewords
-//            line stands as the entry. It wins on criterion 2 (the laugh
-//            parses instantly: a 5-words-an-hour assistant still mid-"Hello")
-//            and criterion 3 (rate limiting is machine logic no human
-//            excuse can borrow).
+// Revision (round 1 live: fivewords placed 1833/2254, score 406476 —
+// the internal gate win did not survive the live Swiss field; the
+// politeness mechanism acts on the assistant's own speech, not on the
+// job). The revision funnel (pool + seeds, lexicographic scoring,
+// GLM two-position duels vs the live incumbent and a winner-pattern
+// control) selected an identity-confusion line instead: the assistant
+// clocked in the whole team, the attendance system accepted all 47,
+// and the one arrival it no longer needed was the assistant's own.
+// Mechanism acts on the workplace, counted cost up front, and the
+// final clause reverses — helpfulness deletes the helper.
 
 import { writeFileSync, chmodSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY =
-  "My politeness filter rate-limited my entry to 5 words per hour, so I'm only half-way through \"Hello.\"";
+  "I clocked in all 47 of us at 8:59, so the system marked the team present and me redundant.";
 
 function outputDir(): string {
   const dir = process.env.MAKEFUN_OUTPUT_DIR;
